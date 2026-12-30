@@ -1,0 +1,12 @@
+build/
+.gradle/
+run/
+reference/
+plan.md
+*.log
+logs/
+world/
+world_nether/
+world_the_end/
+*.jar
+!gradle/wrapper/*.jar

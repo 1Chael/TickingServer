@@ -1,0 +1,18 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+    id 'java'
+}
+group = 'dev.tickingserver'
+version = '1.0.0+26.2'
+base { archivesName = 'TickingServer' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(26) } }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release.set(25) }
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:26.2"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.3'
+}
+tasks.named('test', Test) { useJUnitPlatform() }
+processResources { inputs.property 'version', version; filesMatching('fabric.mod.json'){ expand 'version': version } }

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "tickingserver",
+  "version": "${version}",
+  "name": "TickingServer",
+  "description": "Configurable connection timeouts (keep-alive/read/login) with hot reload, so slow resource-pack loads don't get kicked.",
+  "authors": ["TickingServer contributors"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.tickingserver.TickingServer"] },
+  "mixins": ["tickingserver.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.2", "java": ">=25" }
+}
